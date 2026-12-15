@@ -36,7 +36,8 @@ public class PersistentCameraEntity extends LocalPlayer {
                 player.getRecipeBook(),
                 Input.EMPTY,
                 false,
-                ChatAbilities.NO_RESTRICTIONS);
+                ChatAbilities.NO_RESTRICTIONS,
+                new net.minecraft.client.player.ItemActivation());
         this.snapTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
         this.setYRot(player.getYRot());
         this.setXRot(player.getXRot());

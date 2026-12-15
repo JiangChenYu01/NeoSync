@@ -23,7 +23,7 @@ public class NeoSync {
     public static final String NAME = "NeoSync";
 
     public NeoSync(IEventBus modEventBus, ModContainer container, Dist dist) {
-        container.registerConfig(ModConfig.Type.COMMON, SyncConfig.SPEC, MOD_ID + "-common.toml");
+        container.registerConfig(ModConfig.Type.STARTUP, SyncConfig.SPEC, MOD_ID + "-common.toml");
         container.registerConfig(ModConfig.Type.CLIENT, SyncClientConfig.SPEC, MOD_ID + "-client.toml");
 
         SyncBlockEntities.BLOCK_ENTITIES.register(modEventBus);

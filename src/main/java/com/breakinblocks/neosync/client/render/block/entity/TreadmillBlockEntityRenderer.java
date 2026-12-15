@@ -61,8 +61,7 @@ public class TreadmillBlockEntityRenderer
                 TEXTURE,
                 state.lightCoords,
                 OverlayTexture.NO_OVERLAY,
-                0,
-                state.breakProgress);
+                0);
         poseStack.popPose();
     }
 }

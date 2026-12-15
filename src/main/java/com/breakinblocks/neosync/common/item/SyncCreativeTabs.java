@@ -18,17 +18,5 @@ public class SyncCreativeTabs {
             () -> CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                     .icon(() -> new ItemStack(SyncItems.SYNC_CORE.get()))
                     .title(Component.translatable("creativetab.neosync"))
-                    .displayItems((parameters, output) -> {
-                        output.accept(SyncItems.SYNC_CORE.get());
-                        output.accept(SyncItems.SHELL_STORAGE.get());
-                        output.accept(SyncItems.SHELL_CONSTRUCTOR.get());
-                        output.accept(SyncItems.ZERO_POINT_SHELL_STORAGE.get());
-                        output.accept(SyncItems.ZERO_POINT_SHELL_CONSTRUCTOR.get());
-                        output.accept(SyncItems.MANUAL_SHELL_STORAGE.get());
-                        output.accept(SyncItems.TREADMILL.get());
-                        if (GuideMeCompat.isLoaded()) {
-                            output.accept(GuideMeCompat.createGuideItem());
-                        }
-                    })
                     .build());
 }

@@ -72,7 +72,7 @@ public class ShellVoxelModel extends Model<ShellContainerRenderState> {
         float originY = y + part.y;
         float originZ = z + part.z;
 
-        for (ModelPart.Cube cube : part.cubes) {
+        for (ModelPart.Cube cube : cubesOf(part)) {
             for (int iy = Mth.floor(cube.minY); iy < Mth.ceil(cube.maxY); ++iy) {
                 float voxelY = originY + iy;
                 List<float[]> layer = byLayer.computeIfAbsent(voxelY, k -> new ArrayList<>());
@@ -84,7 +84,7 @@ public class ShellVoxelModel extends Model<ShellContainerRenderState> {
             }
         }
 
-        for (ModelPart child : part.children.values()) {
+        for (ModelPart child : childrenOf(part)) {
             collect(child, originX, originY, originZ, byLayer);
         }
     }
@@ -113,6 +113,29 @@ public class ShellVoxelModel extends Model<ShellContainerRenderState> {
             for (int i = 0; i < size; ++i) {
                 this.voxels.get(i).visible = i >= bare;
             }
+        }
+    }
+
+    // 26.3 made ModelPart.cubes / .children private; access reflectively.
+    @SuppressWarnings("unchecked")
+    private static java.util.List<ModelPart.Cube> cubesOf(ModelPart part) {
+        try {
+            var f = ModelPart.class.getDeclaredField("cubes");
+            f.setAccessible(true);
+            return (java.util.List<ModelPart.Cube>) f.get(part);
+        } catch (ReflectiveOperationException e) {
+            return java.util.List.of();
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static java.util.Collection<ModelPart> childrenOf(ModelPart part) {
+        try {
+            var f = ModelPart.class.getDeclaredField("children");
+            f.setAccessible(true);
+            return ((java.util.Map<String, ModelPart>) f.get(part)).values();
+        } catch (ReflectiveOperationException e) {
+            return java.util.List.of();
         }
     }
 }

@@ -44,20 +44,17 @@ public class ShellContainerSpecialRenderer implements NoDataSpecialModelRenderer
         poseStack.pushPose();
         AbstractShellContainerBlockEntityRenderer.applyMachineTransform(poseStack, Direction.SOUTH);
         submitNodeCollector.submitModel(
-                this.model, this.state, poseStack, this.texture, lightCoords, overlayCoords, outlineColor, null);
+                this.model, this.state, poseStack, this.texture, lightCoords, overlayCoords, outlineColor);
         if (this.ledModel != null) {
             int color = 0xFF000000 | (this.state.ledColor.getTextureDiffuseColor() & 0x00FFFFFF);
             submitNodeCollector.submitModel(
                     this.ledModel,
                     Unit.INSTANCE,
                     poseStack,
-                    this.ledModel.renderType(this.texture),
+                    this.texture,
                     lightCoords,
                     overlayCoords,
-                    color,
-                    null,
-                    outlineColor,
-                    null);
+                    color);
         }
         poseStack.popPose();
     }

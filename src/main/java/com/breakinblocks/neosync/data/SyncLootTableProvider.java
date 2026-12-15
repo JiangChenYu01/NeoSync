@@ -1,18 +1,7 @@
 package com.breakinblocks.neosync.data;
 
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.loot.LootTableProvider;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-
-public final class SyncLootTableProvider extends LootTableProvider {
-    public SyncLootTableProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(
-                output,
-                java.util.Set.of(),
-                List.of(new SubProviderEntry(SyncBlockLootSubProvider::new, LootContextParamSets.BLOCK)),
-                registries);
-    }
+// 26.3: loot tables are registered via GatherDataRegistryEntriesEvent.lootTable()
+// in SyncDataGenerators; this class is kept as a reference to the sub-provider.
+public final class SyncLootTableProvider {
+    private SyncLootTableProvider() {}
 }

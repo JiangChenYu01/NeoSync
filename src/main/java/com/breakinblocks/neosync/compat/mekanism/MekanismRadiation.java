@@ -24,7 +24,7 @@ final class MekanismRadiation {
             return null;
         }
 
-        Object radiation = player.getExistingDataOrNull(type);
+        Object radiation = getExisting(player, type);
         return radiation instanceof Double dose ? dose : null;
     }
 
@@ -36,9 +36,9 @@ final class MekanismRadiation {
         }
 
         if (radiation == null) {
-            player.removeData(type);
-        } else if (player.getData(type) instanceof Double) {
-            player.setData((AttachmentType<Double>) type, radiation);
+            removeData(player, type);
+        } else if (getData(player, type) instanceof Double) {
+            setData(player, (AttachmentType<Double>) type, radiation);
         }
     }
 
@@ -54,5 +54,26 @@ final class MekanismRadiation {
             }
         }
         return attachment;
+    }
+
+    // Generic bridges to avoid wildcard capture failures on AttachmentType<?>
+    @SuppressWarnings("unchecked")
+    private static <T> T getExisting(net.minecraft.world.entity.Entity holder, AttachmentType<?> type) {
+        return ((net.neoforged.neoforge.attachment.IAttachmentHolder) holder).getExistingDataOrNull((AttachmentType<T>) type);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> T getData(net.minecraft.world.entity.Entity holder, AttachmentType<?> type) {
+        return ((net.neoforged.neoforge.attachment.IAttachmentHolder) holder).getData((AttachmentType<T>) type);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> void setData(net.minecraft.world.entity.Entity holder, AttachmentType<T> type, T value) {
+        ((net.neoforged.neoforge.attachment.IAttachmentHolder) holder).setData(type, value);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void removeData(net.minecraft.world.entity.Entity holder, AttachmentType<?> type) {
+        ((net.neoforged.neoforge.attachment.IAttachmentHolder) holder).removeData((AttachmentType<Object>) type);
     }
 }

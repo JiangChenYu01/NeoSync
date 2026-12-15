@@ -430,7 +430,6 @@ public class SyncConfig {
             // 26.x: EntityType constants were removed; entities are registry-only.
             EntityType<?> pig = BuiltInRegistries.ENTITY_TYPE.getOptional(
                     Identifier.fromNamespaceAndPath("minecraft", "pig"))
-                    .map(ref -> ref.value())
                     .orElseThrow();
             if (id == null) {
                 return pig;

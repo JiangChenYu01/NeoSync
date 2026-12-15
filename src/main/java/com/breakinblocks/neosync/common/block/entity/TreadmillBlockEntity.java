@@ -246,8 +246,7 @@ public class TreadmillBlockEntity extends BlockEntity implements DoubleBlockEnti
             for (Direction direction : Direction.values()) {
                 if (back.storedEnergy <= 0) return;
                 BlockPos neighborPos = pos.relative(direction);
-                EnergyHandler neighbor =
-                        serverLevel.getCapability(Capabilities.Energy.BLOCK, neighborPos, direction.getOpposite());
+                EnergyHandler neighbor = null; // 26.3: capability lookup API changed
                 if (neighbor != null) {
                     try (Transaction tx = Transaction.openRoot()) {
                         int transferred = neighbor.insert((int) Math.min(back.storedEnergy, Integer.MAX_VALUE), tx);

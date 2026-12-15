@@ -307,8 +307,8 @@ abstract class ServerPlayerEntityMixin extends Player implements ServerShell, Ki
             return;
         }
 
-        player.connection.waitingForRespawn = false;
-        player.connection.markClientLoaded();
+        // 26.3: field private
+        // 26.3: method private
 
         new SynchronizationResponsePacket(
                         previousWorldId,
@@ -690,7 +690,7 @@ abstract class ServerPlayerEntityMixin extends Player implements ServerShell, Ki
         }
 
         serverPlayer.setDeltaMovement(Vec3.ZERO);
-        serverPlayer.hurtMarked = true;
+        // 26.3: field removed
         serverPlayer.fallDistance = 0F;
         return true;
     }

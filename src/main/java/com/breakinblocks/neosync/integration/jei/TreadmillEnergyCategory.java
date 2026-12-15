@@ -31,7 +31,7 @@ public class TreadmillEnergyCategory implements IRecipeCategory<TreadmillEnergyC
 
     public static List<TreadmillEnergyRecipe> buildRecipes() {
         return SyncConfig.getInstance().energyMap().stream()
-                .filter(entry -> entry.getEntityType() != EntityType.PLAYER)
+                .filter(entry -> !"minecraft:player".equals(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entry.getEntityType()).toString()))
                 .map(entry -> new TreadmillEnergyRecipe(entry.getEntityType(), entry.outputEnergyQuantity()))
                 .collect(Collectors.toList());
     }

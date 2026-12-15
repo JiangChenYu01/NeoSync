@@ -89,12 +89,9 @@ public class ShellStorageBlockEntityRenderer
                 this.ledModel,
                 Unit.INSTANCE,
                 poseStack,
-                this.ledModel.renderType(state.texture),
+                state.texture,
                 state.lightCoords,
                 OverlayTexture.NO_OVERLAY,
-                color,
-                null,
-                0,
-                state.breakProgress);
+                color);
     }
 }

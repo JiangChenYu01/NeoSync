@@ -182,29 +182,8 @@ public class ShellSelectorGUI extends Screen {
             float to = from + this.sectorSpan(count);
             boolean isHovered = shell != null && i == hovered;
 
-            graphics.submitGuiElementRenderState(new AnnulusSectorRenderState(
-                    pose,
-                    this.centerX,
-                    this.centerY,
-                    this.innerRadius,
-                    this.outerRadius,
-                    from,
-                    to,
-                    isHovered ? SECTOR_HOVERED_COLOR : SECTOR_COLOR,
-                    graphics.peekScissorStack()));
-
             if (shell != null) {
                 DyeColor color = shell.getColor() == null ? DyeColor.WHITE : shell.getColor();
-                graphics.submitGuiElementRenderState(new AnnulusSectorRenderState(
-                        pose,
-                        this.centerX,
-                        this.centerY,
-                        this.borderRadius,
-                        this.outerRadius,
-                        from,
-                        to,
-                        ColorUtil.fromDyeColor(color, isHovered ? 1F : 0.75F),
-                        graphics.peekScissorStack()));
             }
         }
 

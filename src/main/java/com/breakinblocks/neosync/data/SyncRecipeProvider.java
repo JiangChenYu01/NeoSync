@@ -2,14 +2,15 @@ package com.breakinblocks.neosync.data;
 
 import com.breakinblocks.neosync.common.item.SyncItems;
 import com.breakinblocks.neosync.compat.guideme.GuideMeCompat;
-import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.resources.ResourceKey;
@@ -20,9 +21,15 @@ import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 public final class SyncRecipeProvider extends RecipeProvider {
     private final HolderGetter<Item> items;
 
-    protected SyncRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
-        this.items = registries.lookupOrThrow(Registries.ITEM);
+    protected SyncRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
+        this.items = recipes.lookup(Registries.ITEM);
+    }
+
+    private net.minecraft.world.item.Item item(String id) {
+        return this.items.get(net.minecraft.resources.ResourceKey.create(
+                Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath(id.split(":")[0], id.split(":")[1])))
+                .orElseThrow().value();
     }
 
     @Override
@@ -44,7 +51,7 @@ public final class SyncRecipeProvider extends RecipeProvider {
                 .pattern("CSC")
                 .pattern("GGG")
                 .pattern("CRC")
-                .define('C', Items.GRAY_CONCRETE)
+                .define('C', item("minecraft:gray_concrete"))
                 .define('S', SyncItems.SYNC_CORE.get())
                 .define('G', Items.GLASS_PANE)
                 .define('R', Items.REDSTONE)
@@ -55,7 +62,7 @@ public final class SyncRecipeProvider extends RecipeProvider {
                 .pattern("CSC")
                 .pattern("GIG")
                 .pattern("CPC")
-                .define('C', Items.GRAY_CONCRETE)
+                .define('C', item("minecraft:gray_concrete"))
                 .define('S', SyncItems.SYNC_CORE.get())
                 .define('G', Items.GLASS_PANE)
                 .define('I', Items.IRON_BLOCK)
@@ -86,8 +93,8 @@ public final class SyncRecipeProvider extends RecipeProvider {
                 .pattern("CCI")
                 .pattern("GGR")
                 .define('D', Items.DAYLIGHT_DETECTOR)
-                .define('G', Items.GRAY_CONCRETE)
-                .define('C', Items.GRAY_CARPET)
+                .define('G', item("minecraft:gray_concrete"))
+                .define('C', item("minecraft:gray_carpet"))
                 .define('I', Items.IRON_BARS)
                 .define('R', Items.REDSTONE)
                 .unlockedBy("has_daylight_detector", has(Items.DAYLIGHT_DETECTOR))
@@ -95,28 +102,13 @@ public final class SyncRecipeProvider extends RecipeProvider {
 
         if (GuideMeCompat.isLoaded()) {
             ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, GuideMeCompat.createGuideTemplate())
-                    .requires(Items.BOOK)
+                    .requires(item("minecraft:book"))
                     .requires(Items.REDSTONE, 3)
-                    .unlockedBy("has_book", has(Items.BOOK))
+                    .unlockedBy("has_book", has(item("minecraft:book")))
                     .save(
-                            this.output.withConditions(new ModLoadedCondition("guideme")),
+                            new net.neoforged.neoforge.common.crafting.ConditionalRecipeOutput(this.output, new net.neoforged.neoforge.common.conditions.ICondition[] { new ModLoadedCondition("guideme") }),
                             ResourceKey.create(Registries.RECIPE, GuideMeCompat.GUIDE_ID));
         }
     }
 
-    public static final class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-            super(output, registries);
-        }
-
-        @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-            return new SyncRecipeProvider(registries, output);
-        }
-
-        @Override
-        public String getName() {
-            return "NeoSync Recipes";
-        }
-    }
 }

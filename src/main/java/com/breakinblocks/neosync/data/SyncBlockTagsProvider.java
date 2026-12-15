@@ -6,6 +6,8 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 
 public final class SyncBlockTagsProvider extends BlockTagsProvider {
@@ -16,11 +18,11 @@ public final class SyncBlockTagsProvider extends BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(SyncBlocks.SHELL_STORAGE.get())
-                .add(SyncBlocks.SHELL_CONSTRUCTOR.get())
-                .add(SyncBlocks.ZERO_POINT_SHELL_STORAGE.get())
-                .add(SyncBlocks.ZERO_POINT_SHELL_CONSTRUCTOR.get())
-                .add(SyncBlocks.MANUAL_SHELL_STORAGE.get())
-                .add(SyncBlocks.TREADMILL.get());
+                .add(ResourceKey.create(Registries.BLOCK, SyncBlocks.SHELL_STORAGE.getId()))
+                .add(ResourceKey.create(Registries.BLOCK, SyncBlocks.SHELL_CONSTRUCTOR.getId()))
+                .add(ResourceKey.create(Registries.BLOCK, SyncBlocks.ZERO_POINT_SHELL_STORAGE.getId()))
+                .add(ResourceKey.create(Registries.BLOCK, SyncBlocks.ZERO_POINT_SHELL_CONSTRUCTOR.getId()))
+                .add(ResourceKey.create(Registries.BLOCK, SyncBlocks.MANUAL_SHELL_STORAGE.getId()))
+                .add(ResourceKey.create(Registries.BLOCK, SyncBlocks.TREADMILL.getId()));
     }
 }

@@ -97,8 +97,7 @@ public abstract class AbstractShellContainerBlockEntityRenderer<T extends Abstra
                 state.texture,
                 state.lightCoords,
                 OverlayTexture.NO_OVERLAY,
-                0,
-                state.breakProgress);
+                0);
         this.submitExtras(state, poseStack, submitNodeCollector);
         poseStack.popPose();
 
@@ -117,7 +116,7 @@ public abstract class AbstractShellContainerBlockEntityRenderer<T extends Abstra
         EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
         poseStack.pushPose();
         poseStack.translate(0.5, 0.0, 0.5);
-        poseStack.mulPose(new Quaternionf().rotationY((float) Math.toRadians(facingYaw(state.facing))));
+        poseStack.mulPose(new org.joml.Matrix4f().rotationY((float) Math.toRadians(facingYaw(state.facing))));
         dispatcher.submit(state.shellEntityState, camera, 0.0, 0.0, 0.0, poseStack, submitNodeCollector);
         poseStack.popPose();
     }
@@ -126,7 +125,7 @@ public abstract class AbstractShellContainerBlockEntityRenderer<T extends Abstra
             ShellContainerRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector) {
         poseStack.pushPose();
         poseStack.translate(0.5, 0.0, 0.5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(facingYaw(state.facing) + 180F));
+        poseStack.mulPose(new org.joml.Matrix4f().rotationY((float) Math.toRadians(facingYaw(state.facing) + 180F)));
         poseStack.scale(-1F, -1F, 1F);
         poseStack.translate(0.0, -1.501, 0.0);
         submitNodeCollector.submitModel(
@@ -136,8 +135,7 @@ public abstract class AbstractShellContainerBlockEntityRenderer<T extends Abstra
                 VOXEL_TEXTURE,
                 state.lightCoords,
                 OverlayTexture.NO_OVERLAY,
-                0,
-                state.breakProgress);
+                0);
         poseStack.popPose();
     }
 
@@ -168,7 +166,7 @@ public abstract class AbstractShellContainerBlockEntityRenderer<T extends Abstra
     public static void applyMachineTransform(PoseStack poseStack, Direction facing) {
         poseStack.translate(0.5F, 0.75F, 0.5F);
         poseStack.scale(-0.5F, -0.5F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(facing.toYRot()));
+        poseStack.mulPose(new org.joml.Matrix4f().rotationY((float) Math.toRadians(facing.toYRot())));
     }
 
     @Nullable

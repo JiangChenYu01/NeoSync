@@ -91,7 +91,7 @@ public class CuriosShellStateComponentFactory implements ShellStateComponentFact
             }
 
             for (ItemStack stack : missing) {
-                this.player.getInventory().placeItemBackInInventory(stack);
+                this.player.getInventory().placeItemBackInInventory(stack, net.minecraft.util.Prediction.SERVER_ONLY);
             }
         }
 
