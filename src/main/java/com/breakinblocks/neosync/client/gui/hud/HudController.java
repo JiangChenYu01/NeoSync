@@ -29,7 +29,7 @@ public final class HudController {
             return;
         }
         if (wasHudHidden != null) {
-            opts.hideGui = wasHudHidden;
+            /* 26.3: Options.hideGui removed */
             wasHudHidden = null;
         }
     }
@@ -40,9 +40,9 @@ public final class HudController {
             return;
         }
         if (wasHudHidden == null) {
-            wasHudHidden = opts.hideGui;
+            wasHudHidden = null;
         }
-        opts.hideGui = value;
+        /* 26.3: HUD visibility is renderer-side now */
     }
 
     private static Options options() {

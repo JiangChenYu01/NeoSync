@@ -185,7 +185,7 @@ public class PersistentCameraEntity extends LocalPlayer {
                 HudController.restore();
                 DeathScreenController.restore();
                 if (client.player != null && client.player.isDeadOrDying()) {
-                    client.setScreen(null);
+                    client.setScreenAndShow(null);
                 }
             }
             return;

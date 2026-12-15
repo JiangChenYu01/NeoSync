@@ -1,5 +1,6 @@
 package com.breakinblocks.neosync.mixins.common;
 
+import com.breakinblocks.neosync.api.shell.Pair;
 import com.breakinblocks.neosync.api.SyncTeleport;
 import com.breakinblocks.neosync.api.event.PlayerSyncEvents;
 import com.breakinblocks.neosync.api.networking.PlayerIsAlivePacket;
@@ -47,7 +48,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.util.Mth;
-import net.minecraft.util.Tuple;
+
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
@@ -122,7 +123,7 @@ abstract class ServerPlayerEntityMixin extends Player implements ServerShell, Ki
     private ConcurrentMap<UUID, ShellState> shellsById = new ConcurrentHashMap<>();
 
     @Unique
-    private Map<UUID, Tuple<ShellStateUpdateType, ShellState>> shellStateChanges = new ConcurrentHashMap<>();
+    private Map<UUID, Pair<ShellStateUpdateType, ShellState>> shellStateChanges = new ConcurrentHashMap<>();
 
     @Shadow
     protected abstract void tellNeutralMobsThatIDied();
@@ -422,7 +423,7 @@ abstract class ServerPlayerEntityMixin extends Player implements ServerShell, Ki
             return;
         }
         this.shellsById.put(state.getUuid(), state);
-        this.shellStateChanges.put(state.getUuid(), new Tuple<>(ShellStateUpdateType.ADD, state));
+        this.shellStateChanges.put(state.getUuid(), new Pair<>(ShellStateUpdateType.ADD, state));
     }
 
     @Override
@@ -437,7 +438,7 @@ abstract class ServerPlayerEntityMixin extends Player implements ServerShell, Ki
     public void remove(ShellState state) {
         if (state == null) return;
         if (this.shellsById.remove(state.getUuid()) != null) {
-            this.shellStateChanges.put(state.getUuid(), new Tuple<>(ShellStateUpdateType.REMOVE, state));
+            this.shellStateChanges.put(state.getUuid(), new Pair<>(ShellStateUpdateType.REMOVE, state));
         }
     }
 
@@ -450,11 +451,11 @@ abstract class ServerPlayerEntityMixin extends Player implements ServerShell, Ki
         } else {
             updated = this.shellsById.computeIfPresent(state.getUuid(), (a, b) -> state) != null;
         }
-        Tuple<ShellStateUpdateType, ShellState> pending = this.shellStateChanges.get(state.getUuid());
+        Pair<ShellStateUpdateType, ShellState> pending = this.shellStateChanges.get(state.getUuid());
         boolean unsent = pending != null && pending.getA() == ShellStateUpdateType.ADD;
         this.shellStateChanges.put(
                 state.getUuid(),
-                new Tuple<>(updated && !unsent ? ShellStateUpdateType.UPDATE : ShellStateUpdateType.ADD, state));
+                new Pair<>(updated && !unsent ? ShellStateUpdateType.UPDATE : ShellStateUpdateType.ADD, state));
     }
 
     @Inject(method = "doTick", at = @At("HEAD"))
@@ -476,7 +477,7 @@ abstract class ServerPlayerEntityMixin extends Player implements ServerShell, Ki
                     .send(player);
         }
 
-        for (Tuple<ShellStateUpdateType, ShellState> upd : this.shellStateChanges.values()) {
+        for (Pair<ShellStateUpdateType, ShellState> upd : this.shellStateChanges.values()) {
             new ShellStateUpdatePacket(upd.getA(), upd.getB()).send(player);
         }
         this.shellStateChanges.clear();
@@ -636,9 +637,9 @@ abstract class ServerPlayerEntityMixin extends Player implements ServerShell, Ki
         this.shellsById =
                 list.stream().map(ShellState::fromNbt).collect(Collectors.toConcurrentMap(ShellState::getUuid, x -> x));
 
-        Collection<Tuple<ShellStateUpdateType, ShellState>> updates =
+        Collection<Pair<ShellStateUpdateType, ShellState>> updates =
                 ((ShellStateManager) this.server).popPendingUpdates(this.getShellOwnerUuid());
-        for (Tuple<ShellStateUpdateType, ShellState> update : updates) {
+        for (Pair<ShellStateUpdateType, ShellState> update : updates) {
             ShellState state = update.getB();
             switch (update.getA()) {
                 case ADD, UPDATE -> {

@@ -10,7 +10,6 @@ import com.breakinblocks.neosync.client.render.block.entity.ShellStorageBlockEnt
 import com.breakinblocks.neosync.client.render.block.entity.TreadmillBlockEntityRenderer;
 import com.breakinblocks.neosync.client.render.item.SyncSpecialModelRenderers;
 import com.breakinblocks.neosync.common.block.entity.SyncBlockEntities;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -21,17 +20,21 @@ import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
 public final class SyncRenderers {
     private SyncRenderers() {}
 
-    public static void initClient() {
-        BlockEntityRenderers.register(SyncBlockEntities.SHELL_STORAGE.get(), ShellStorageBlockEntityRenderer::new);
-        BlockEntityRenderers.register(
+    // 26.3: BlockEntityRenderers.register became private; NeoForge fires
+    // RegisterRenderers on the mod bus instead.
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(
+                SyncBlockEntities.SHELL_STORAGE.get(), ShellStorageBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(
                 SyncBlockEntities.SHELL_CONSTRUCTOR.get(), ShellConstructorBlockEntityRenderer::new);
-        BlockEntityRenderers.register(
+        event.registerBlockEntityRenderer(
                 SyncBlockEntities.ZERO_POINT_SHELL_STORAGE.get(), ShellStorageBlockEntityRenderer::new);
-        BlockEntityRenderers.register(
+        event.registerBlockEntityRenderer(
                 SyncBlockEntities.ZERO_POINT_SHELL_CONSTRUCTOR.get(), ShellConstructorBlockEntityRenderer::new);
-        BlockEntityRenderers.register(
+        event.registerBlockEntityRenderer(
                 SyncBlockEntities.MANUAL_SHELL_STORAGE.get(), ShellStorageBlockEntityRenderer::new);
-        BlockEntityRenderers.register(SyncBlockEntities.TREADMILL.get(), TreadmillBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(SyncBlockEntities.TREADMILL.get(), TreadmillBlockEntityRenderer::new);
     }
 
     @SubscribeEvent

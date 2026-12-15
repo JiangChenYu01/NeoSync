@@ -29,7 +29,7 @@ public class SyncBlocks {
                     .isValidSpawn(SyncBlocks::never)
                     .isRedstoneConductor(SyncBlocks::never)
                     .isSuffocating(SyncBlocks::never)
-                    .isViewBlocking(SyncBlocks::never)));
+                    .isViewBlocking(SyncBlocks::neverView)));
 
     public static final DeferredBlock<ShellConstructorBlock> SHELL_CONSTRUCTOR = BLOCKS.register(
             "shell_constructor",
@@ -43,7 +43,7 @@ public class SyncBlocks {
                     .isValidSpawn(SyncBlocks::never)
                     .isRedstoneConductor(SyncBlocks::never)
                     .isSuffocating(SyncBlocks::never)
-                    .isViewBlocking(SyncBlocks::never)));
+                    .isViewBlocking(SyncBlocks::neverView)));
 
     public static final DeferredBlock<ZeroPointShellStorageBlock> ZERO_POINT_SHELL_STORAGE = BLOCKS.register(
             "zero_point_shell_storage",
@@ -57,7 +57,7 @@ public class SyncBlocks {
                     .isValidSpawn(SyncBlocks::never)
                     .isRedstoneConductor(SyncBlocks::never)
                     .isSuffocating(SyncBlocks::never)
-                    .isViewBlocking(SyncBlocks::never)));
+                    .isViewBlocking(SyncBlocks::neverView)));
 
     public static final DeferredBlock<ManualShellStorageBlock> MANUAL_SHELL_STORAGE = BLOCKS.register(
             "manual_shell_storage",
@@ -71,7 +71,7 @@ public class SyncBlocks {
                     .isValidSpawn(SyncBlocks::never)
                     .isRedstoneConductor(SyncBlocks::never)
                     .isSuffocating(SyncBlocks::never)
-                    .isViewBlocking(SyncBlocks::never)));
+                    .isViewBlocking(SyncBlocks::neverView)));
 
     public static final DeferredBlock<ZeroPointShellConstructorBlock> ZERO_POINT_SHELL_CONSTRUCTOR = BLOCKS.register(
             "zero_point_shell_constructor",
@@ -85,7 +85,7 @@ public class SyncBlocks {
                     .isValidSpawn(SyncBlocks::never)
                     .isRedstoneConductor(SyncBlocks::never)
                     .isSuffocating(SyncBlocks::never)
-                    .isViewBlocking(SyncBlocks::never)));
+                    .isViewBlocking(SyncBlocks::neverView)));
 
     public static final DeferredBlock<TreadmillBlock> TREADMILL = BLOCKS.register(
             "treadmill",
@@ -97,7 +97,12 @@ public class SyncBlocks {
                     .isValidSpawn(SyncBlocks::never)
                     .isRedstoneConductor(SyncBlocks::never)
                     .isSuffocating(SyncBlocks::never)
-                    .isViewBlocking(SyncBlocks::never)));
+                    .isViewBlocking(SyncBlocks::neverView)));
+
+    // 26.3: isViewBlocking takes a StateArgumentPredicate<BlockState, AABB>.
+    private static boolean neverView(BlockState state, BlockPos pos, net.minecraft.world.phys.AABB box) {
+        return false;
+    }
 
     private static boolean never(BlockState state, BlockGetter world, BlockPos pos) {
         return false;

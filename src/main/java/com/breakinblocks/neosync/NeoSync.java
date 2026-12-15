@@ -1,6 +1,5 @@
 package com.breakinblocks.neosync;
 
-import com.breakinblocks.neosync.client.render.SyncRenderers;
 import com.breakinblocks.neosync.common.block.SyncBlocks;
 import com.breakinblocks.neosync.common.block.entity.SyncBlockEntities;
 import com.breakinblocks.neosync.common.command.SyncCommands;
@@ -17,7 +16,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 @Mod(NeoSync.MOD_ID)
 public class NeoSync {
@@ -38,13 +36,6 @@ public class NeoSync {
         MekanismCompat.init();
         ThirstCompat.init();
 
-        if (dist.isClient()) {
-            modEventBus.addListener(this::onClientSetup);
-        }
-    }
-
-    private void onClientSetup(FMLClientSetupEvent event) {
-        SyncRenderers.initClient();
     }
 
     public static Identifier locate(String location) {

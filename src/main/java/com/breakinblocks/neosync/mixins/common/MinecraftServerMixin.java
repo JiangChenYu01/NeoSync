@@ -1,5 +1,6 @@
 package com.breakinblocks.neosync.mixins.common;
 
+import com.breakinblocks.neosync.api.shell.Pair;
 import com.breakinblocks.neosync.api.shell.Shell;
 import com.breakinblocks.neosync.api.shell.ShellState;
 import com.breakinblocks.neosync.api.shell.ShellStateManager;
@@ -17,7 +18,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.players.PlayerList;
-import net.minecraft.util.Tuple;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -31,7 +32,7 @@ public abstract class MinecraftServerMixin implements ShellStateManager {
     private PlayerList playerList;
 
     @Unique
-    private final ConcurrentMap<UUID, ConcurrentMap<UUID, Tuple<ShellStateUpdateType, ShellState>>>
+    private final ConcurrentMap<UUID, ConcurrentMap<UUID, Pair<ShellStateUpdateType, ShellState>>>
             sync$pendingShellStates = new ConcurrentHashMap<>();
 
     @Override
@@ -83,8 +84,8 @@ public abstract class MinecraftServerMixin implements ShellStateManager {
     }
 
     @Override
-    public Collection<Tuple<ShellStateUpdateType, ShellState>> peekPendingUpdates(UUID owner) {
-        Map<UUID, Tuple<ShellStateUpdateType, ShellState>> shells = this.sync$pendingShellStates.get(owner);
+    public Collection<Pair<ShellStateUpdateType, ShellState>> peekPendingUpdates(UUID owner) {
+        Map<UUID, Pair<ShellStateUpdateType, ShellState>> shells = this.sync$pendingShellStates.get(owner);
         if (shells == null) {
             return List.of();
         }
@@ -100,10 +101,10 @@ public abstract class MinecraftServerMixin implements ShellStateManager {
             method = "stopServer",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;removeAll()V"))
     private void sync$onShutdown(CallbackInfo ci) {
-        for (Map.Entry<UUID, ConcurrentMap<UUID, Tuple<ShellStateUpdateType, ShellState>>> entry :
+        for (Map.Entry<UUID, ConcurrentMap<UUID, Pair<ShellStateUpdateType, ShellState>>> entry :
                 this.sync$pendingShellStates.entrySet()) {
             UUID userId = entry.getKey();
-            Collection<Tuple<ShellStateUpdateType, ShellState>> updates =
+            Collection<Pair<ShellStateUpdateType, ShellState>> updates =
                     entry.getValue().values();
             if (updates.size() == 0) {
                 continue;
@@ -116,7 +117,7 @@ public abstract class MinecraftServerMixin implements ShellStateManager {
                         .map(t -> ShellState.fromNbt((CompoundTag) t))
                         .collect(Collectors.toMap(ShellState::getUuid, x -> x));
 
-                for (Tuple<ShellStateUpdateType, ShellState> update : updates) {
+                for (Pair<ShellStateUpdateType, ShellState> update : updates) {
                     ShellState state = update.getB();
                     switch (update.getA()) {
                         case ADD, UPDATE -> {
@@ -142,13 +143,13 @@ public abstract class MinecraftServerMixin implements ShellStateManager {
             return;
         }
 
-        ConcurrentMap<UUID, Tuple<ShellStateUpdateType, ShellState>> updates =
+        ConcurrentMap<UUID, Pair<ShellStateUpdateType, ShellState>> updates =
                 this.sync$pendingShellStates.get(state.getOwnerUuid());
         if (updates == null) {
             updates = new ConcurrentHashMap<>();
             this.sync$pendingShellStates.put(state.getOwnerUuid(), updates);
         }
-        updates.put(state.getUuid(), new Tuple<>(updateType, state));
+        updates.put(state.getUuid(), new Pair<>(updateType, state));
     }
 
     @Unique

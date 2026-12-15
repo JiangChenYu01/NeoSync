@@ -427,10 +427,15 @@ public class SyncConfig {
 
         default EntityType<?> getEntityType() {
             Identifier id = Identifier.tryParse(this.entityId());
+            // 26.x: EntityType constants were removed; entities are registry-only.
+            EntityType<?> pig = BuiltInRegistries.ENTITY_TYPE.getOptional(
+                    Identifier.fromNamespaceAndPath("minecraft", "pig"))
+                    .map(ref -> ref.value())
+                    .orElseThrow();
             if (id == null) {
-                return EntityType.PIG;
+                return pig;
             }
-            return BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(EntityType.PIG);
+            return BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(pig);
         }
 
         static EnergyMapEntry of(EntityType<?> entityType, long outputEnergyQuantity) {

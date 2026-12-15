@@ -15,7 +15,7 @@ public class SyncCreativeTabs {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SYNC_TAB = CREATIVE_MODE_TABS.register(
             "sync_tab",
-            () -> CreativeModeTab.builder()
+            () -> CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                     .icon(() -> new ItemStack(SyncItems.SYNC_CORE.get()))
                     .title(Component.translatable("creativetab.neosync"))
                     .displayItems((parameters, output) -> {

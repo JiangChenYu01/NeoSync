@@ -3,8 +3,8 @@ package com.breakinblocks.neosync.common.utils;
 import com.breakinblocks.neosync.common.config.SyncConfig;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 // ArmorType import not needed
@@ -15,7 +15,7 @@ import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.ItemLike;
 
 public final class ItemUtil {
-    private static final TagKey<Item> WRENCHES = ItemTags.create(Identifier.fromNamespaceAndPath("c", "tools/wrench"));
+    private static final TagKey<Item> WRENCHES = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "tools/wrench"));
 
     public static boolean isWrench(ItemStack itemStack) {
         if (itemStack.is(WRENCHES)) {
