@@ -3,6 +3,7 @@ package com.breakinblocks.neosync.mixins.common;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
+import org.spongepowered.asm.mixin.gen.Invoker;
 
 /**
  * Compile-time accessors for {@code ServerGamePacketListenerImpl} members that
@@ -17,6 +18,6 @@ public interface ServerGamePacketListenerAccessor {
     @Accessor("waitingForRespawn")
     void neosync$setWaitingForRespawn(boolean waitingForRespawn);
 
-    @Accessor("markClientLoaded")
+    @Invoker("markClientLoaded")
     void neosync$markClientLoaded();
 }

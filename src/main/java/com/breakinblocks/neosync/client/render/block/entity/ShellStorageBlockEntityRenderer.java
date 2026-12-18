@@ -85,7 +85,8 @@ public class ShellStorageBlockEntityRenderer
             return;
         }
         int color = 0xFF000000 | (state.ledColor.getTextureDiffuseColor() & 0x00FFFFFF);
-        submitNodeCollector.submitCrumblingOverlay(
+        com.breakinblocks.neosync.client.render.CrumblingSubmit.submit(
+                submitNodeCollector,
                 this.ledModel,
                 Unit.INSTANCE,
                 poseStack,

@@ -90,7 +90,8 @@ public abstract class AbstractShellContainerBlockEntityRenderer<T extends Abstra
             CameraRenderState camera) {
         poseStack.pushPose();
         applyMachineTransform(poseStack, state.facing);
-        submitNodeCollector.submitCrumblingOverlay(
+        com.breakinblocks.neosync.client.render.CrumblingSubmit.submit(
+                submitNodeCollector,
                 this.getModel(),
                 state,
                 poseStack,

@@ -54,7 +54,8 @@ public class TreadmillBlockEntityRenderer
             CameraRenderState camera) {
         poseStack.pushPose();
         AbstractShellContainerBlockEntityRenderer.applyMachineTransform(poseStack, state.facing);
-        submitNodeCollector.submitCrumblingOverlay(
+        com.breakinblocks.neosync.client.render.CrumblingSubmit.submit(
+                submitNodeCollector,
                 this.model,
                 state,
                 poseStack,
