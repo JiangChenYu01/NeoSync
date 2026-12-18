@@ -31,6 +31,10 @@ public class ShellEntity extends RemotePlayer {
 
     public ShellEntity(ClientLevel world, ShellState state) {
         super(world, buildProfile(state));
+        // 26.3: Entity.getId() throws when id == 0. These shell entities are
+        // client-only render proxies that never enter a world, so assign a
+        // stable non-zero id up front.
+        this.setId(java.util.Objects.hashCode(state.getUuid()) | Integer.MIN_VALUE);
         this.isActive = false;
         this.pitchProgress = 0;
         this.state = state;
