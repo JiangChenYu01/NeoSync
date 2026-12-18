@@ -1,6 +1,7 @@
 package com.breakinblocks.neosync.mixins.common;
 
 import com.breakinblocks.neosync.api.shell.Pair;
+import com.breakinblocks.neosync.mixins.common.ServerGamePacketListenerAccessor;
 import com.breakinblocks.neosync.api.SyncTeleport;
 import com.breakinblocks.neosync.api.event.PlayerSyncEvents;
 import com.breakinblocks.neosync.api.networking.PlayerIsAlivePacket;
@@ -307,8 +308,8 @@ abstract class ServerPlayerEntityMixin extends Player implements ServerShell, Ki
             return;
         }
 
-        // 26.3: field private
-        // 26.3: method private
+        ((ServerGamePacketListenerAccessor) player.connection).neosync$setWaitingForRespawn(false);
+        ((ServerGamePacketListenerAccessor) player.connection).neosync$markClientLoaded();
 
         new SynchronizationResponsePacket(
                         previousWorldId,
@@ -690,7 +691,7 @@ abstract class ServerPlayerEntityMixin extends Player implements ServerShell, Ki
         }
 
         serverPlayer.setDeltaMovement(Vec3.ZERO);
-        // 26.3: field removed
+        serverPlayer.needsSync = true;
         serverPlayer.fallDistance = 0F;
         return true;
     }

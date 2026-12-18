@@ -54,14 +54,15 @@ public class TreadmillBlockEntityRenderer
             CameraRenderState camera) {
         poseStack.pushPose();
         AbstractShellContainerBlockEntityRenderer.applyMachineTransform(poseStack, state.facing);
-        submitNodeCollector.submitModel(
+        submitNodeCollector.submitCrumblingOverlay(
                 this.model,
                 state,
                 poseStack,
-                TEXTURE,
+                this.model.renderType(TEXTURE),
                 state.lightCoords,
                 OverlayTexture.NO_OVERLAY,
-                0);
+                0,
+                state.breakProgress);
         poseStack.popPose();
     }
 }

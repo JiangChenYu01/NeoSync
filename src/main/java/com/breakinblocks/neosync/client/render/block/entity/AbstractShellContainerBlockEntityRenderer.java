@@ -90,14 +90,15 @@ public abstract class AbstractShellContainerBlockEntityRenderer<T extends Abstra
             CameraRenderState camera) {
         poseStack.pushPose();
         applyMachineTransform(poseStack, state.facing);
-        submitNodeCollector.submitModel(
+        submitNodeCollector.submitCrumblingOverlay(
                 this.getModel(),
                 state,
                 poseStack,
-                state.texture,
+                this.getModel().renderType(state.texture),
                 state.lightCoords,
                 OverlayTexture.NO_OVERLAY,
-                0);
+                0,
+                state.breakProgress);
         this.submitExtras(state, poseStack, submitNodeCollector);
         poseStack.popPose();
 

@@ -85,13 +85,14 @@ public class ShellStorageBlockEntityRenderer
             return;
         }
         int color = 0xFF000000 | (state.ledColor.getTextureDiffuseColor() & 0x00FFFFFF);
-        submitNodeCollector.submitModel(
+        submitNodeCollector.submitCrumblingOverlay(
                 this.ledModel,
                 Unit.INSTANCE,
                 poseStack,
-                state.texture,
+                this.ledModel.renderType(state.texture),
                 state.lightCoords,
                 OverlayTexture.NO_OVERLAY,
-                color);
+                color,
+                state.breakProgress);
     }
 }

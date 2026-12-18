@@ -7,7 +7,8 @@
     "common.LivingEntityMixin",
     "common.MinecraftServerMixin",
     "common.PlayerEntityMixin",
-    "common.ServerPlayerEntityMixin"
+    "common.ServerPlayerEntityMixin",
+    "common.ServerGamePacketListenerAccessor"
   ],
   "client": [
     "client.ClientPlayNetworkHandlerMixin",

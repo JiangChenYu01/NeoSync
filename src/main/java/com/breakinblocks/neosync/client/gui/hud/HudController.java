@@ -2,7 +2,6 @@ package com.breakinblocks.neosync.client.gui.hud;
 
 import com.breakinblocks.neosync.NeoSync;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.Options;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -23,31 +22,66 @@ public final class HudController {
     }
 
     public static void restore() {
-        Options opts = options();
-        if (opts == null) {
-            wasHudHidden = null;
+        if (wasHudHidden == null) {
             return;
         }
-        if (wasHudHidden != null) {
-            /* 26.3: Options.hideGui removed */
-            wasHudHidden = null;
-        }
+        setHudHidden(wasHudHidden);
+        wasHudHidden = null;
     }
 
     private static void setHudHidden(boolean value) {
-        Options opts = options();
-        if (opts == null) {
+        Boolean current = isHudHidden();
+        if (current == null) {
             return;
         }
         if (wasHudHidden == null) {
-            wasHudHidden = null;
+            wasHudHidden = current;
         }
-        /* 26.3: HUD visibility is renderer-side now */
+        applyHudHidden(value);
     }
 
-    private static Options options() {
+    /**
+     * 26.3: {@code Options.hideGui} was removed; the HUD is toggled through
+     * {@code GuiRenderState.isHudHidden}, which Minecraft keeps private.
+     */
+    private static Boolean isHudHidden() {
+        try {
+            var state = guiRenderState();
+            if (state == null) {
+                return null;
+            }
+            var field = state.getClass().getField("isHudHidden");
+            return (Boolean) field.get(state);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    private static void applyHudHidden(boolean value) {
+        try {
+            var state = guiRenderState();
+            if (state == null) {
+                return;
+            }
+            var field = state.getClass().getField("isHudHidden");
+            field.setBoolean(state, value);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            // HUD stays visible if the internal field is unavailable.
+        }
+    }
+
+    private static Object guiRenderState() {
         Minecraft mc = Minecraft.getInstance();
-        return mc == null ? null : mc.options;
+        if (mc == null) {
+            return null;
+        }
+        try {
+            var field = Minecraft.class.getDeclaredField("guiRenderState");
+            field.setAccessible(true);
+            return field.get(mc);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return null;
+        }
     }
 
     @SubscribeEvent
